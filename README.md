@@ -1,0 +1,33 @@
+# Sistema de Cobranza PWA
+
+Aplicación local, compacta y minimalista con tres pestañas: Clientes, KPI y Herramientas.
+
+## Ejecutar
+
+La PWA debe abrirse mediante un servidor local, no haciendo doble clic en `index.html`.
+
+### Windows
+1. Instala Python 3 si no lo tienes.
+2. Ejecuta `iniciar_windows.bat`.
+3. Abre `http://localhost:8080`.
+
+### macOS o Linux
+```bash
+chmod +x iniciar_linux_mac.sh
+./iniciar_linux_mac.sh
+```
+Después abre `http://localhost:8080`.
+
+## Datos
+Los datos se guardan localmente en IndexedDB del navegador. Usa siempre el mismo navegador y perfil. Exporta respaldos regularmente.
+
+## Importación
+- CSV funciona sin conexión.
+- XLSX requiere que la librería SheetJS se haya cargado desde internet al menos una vez. Si no está disponible, usa CSV.
+- Las columnas `ID_Cliente`, `Visitado` y `Semana_Visitado` son administradas por la aplicación y no se sobrescriben al actualizar una referencia existente.
+
+## WhatsApp
+La acción universal usa `wa.me`; la acción web usa `web.whatsapp.com`. El envío siempre se confirma en WhatsApp. Si hay WhatsApp y WhatsApp Business instalados, el sistema operativo decide o muestra el selector.
+
+## Limitaciones
+Esta edición es local y sin servidor: no sincroniza entre dispositivos, no crea usuarios reales ni Row Owners, y limpiar los datos del navegador puede eliminar información. Para uso multiusuario se necesita un backend o servicio de sincronización.
